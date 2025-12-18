@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>REJUVESPARK Battery Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ✅ PWA MANIFEST -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f2027">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <h1>⚡ REJUVESPARK</h1>
+    <p class="subtitle">Smart Lead-Acid Battery Health System</p>
+
+    <!-- MODE SWITCH -->
+    <div class="mode-switch">
+        <button onclick="showManual()">Manual Mode</button>
+        <button onclick="showDevice()">Connect Device</button>
+    </div>
+
+    <!-- MANUAL MODE -->
+    <div id="manualCard" class="card fade-in">
+        <h3>Manual Input</h3>
+        <input type="number" id="voltage" placeholder="Voltage (V)">
+        <input type="number" id="current" placeholder="Current (A)">
+        <input type="number" id="percentage" placeholder="Charge (%)">
+        <button onclick="predict()">Predict</button>
+    </div>
+
+    <!-- DEVICE MODE -->
+    <div id="deviceCard" class="card fade-in hidden">
+        <h3>REJUVESPARK Device</h3>
+        <p>Status: <span id="deviceStatus">Disconnected</span></p>
+        <button onclick="connectDevice()">Connect Device</button>
+
+        <div class="live-data">
+            <p>Voltage: <span id="liveVoltage">--</span> V</p>
+            <p>Current: <span id="liveCurrent">--</span> A</p>
+        </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="result-card fade-in">
+        <h3 id="efficiency">Efficiency: --</h3>
+        <h3 id="sulfation">Sulfation: --</h3>
+    </div>
+
+</div>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+<!-- ✅ SERVICE WORKER REGISTRATION -->
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js")
+            .then(reg => console.log("Service Worker Registered:", reg.scope))
+            .catch(err => console.error("Service Worker registration failed:", err));
+    });
+}
+</script>
+
+</body>
+</html>
